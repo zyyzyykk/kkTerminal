@@ -514,8 +514,8 @@ export default {
         convertEol: true,                                     // 设置光标为下一行开头
         scrollback: Number.MAX_SAFE_INTEGER,                  // 终端回滚量
         disableStdin: false,                                  // 是否禁用输入
-        cursorStyle: env.value.cursorStyle,                   // 光标样式(默认block)
-        cursorInactiveStyle: env.value.cursorStyle === 'block' ? 'outline' : env.value.cursorStyle,   // 光标样式(失去焦点)
+        cursorStyle: env.value.cursorStyle.toLowerCase(),     // 光标样式(默认Block)
+        cursorInactiveStyle: env.value.cursorStyle.toLowerCase() === 'block' ? 'outline' : env.value.cursorStyle.toLowerCase(),   // 光标样式(失去焦点)
         cursorBlink: env.value.cursorBlink,                   // 光标是否闪烁
         theme: {
           foreground: env.value.fg,                           // 终端前景色

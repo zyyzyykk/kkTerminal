@@ -13,7 +13,7 @@ export const default_env = {
   fg: '#ffffff',
   fontFamily: 'Courier New',
   fontSize: 18,
-  cursorStyle: 'block',
+  cursorStyle: 'Block',
   cursorBlink: true,
   // 功能相关
   cmdcode: true,

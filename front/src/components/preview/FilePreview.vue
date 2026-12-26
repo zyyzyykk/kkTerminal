@@ -230,13 +230,13 @@ export default {
     // 编码
     const openEncode = ref('');
     const saveEncode = ref('');
-    const encodeSet = ref(['UTF-8','GBK','ISO-8859-1','Windows-1252']);
+    const encodeSet = ref(['UTF-8', 'GBK', 'ISO-8859-1', 'WINDOWS-1252']);
     const initEncode = (url) => {
       const urlParams = getUrlParams(url);
-      const serverEncode = urlParams.sshKey ? changeStr2(urlParams.sshKey.split('-')[1]) : 'UTF-8';
-      encodeSet.value = ['UTF-8','GBK','ISO-8859-1','Windows-1252'];
+      const serverEncode = (urlParams.sshKey ? changeStr2(urlParams.sshKey.split('-')[1]) : 'UTF-8').toUpperCase();
+      encodeSet.value = ['UTF-8', 'GBK', 'ISO-8859-1', 'WINDOWS-1252'];
       // 服务器编码不在默认编码集中
-      if(!encodeSet.value.map(item => item.toLowerCase()).includes(serverEncode.toLowerCase())) encodeSet.value.unshift(serverEncode);
+      if(!encodeSet.value.map(item => item.toUpperCase()).includes(serverEncode)) encodeSet.value.unshift(serverEncode);
       // 设置编码
       if(!openEncode.value) openEncode.value = serverEncode;
       if(!saveEncode.value) saveEncode.value = serverEncode;
@@ -258,16 +258,16 @@ export default {
     };
 
     // 语言模式
-    const mode = ref('auto');
-    const modeSet = ref(['auto','xml','bash','json']);
+    const mode = ref('AUTO');
+    const modeSet = ref(['AUTO', 'XML', 'BASH', 'JSON']);
     const setMode = (type) => {
       if(mode.value === type) return;
       mode.value = type;
-      codeEditorRef.value.setLanguage((mode.value === 'auto') ? fileName.value : ("kk." + mode.value));
+      codeEditorRef.value.setLanguage((mode.value === 'AUTO') ? fileName.value : ("kk." + mode.value));
     };
     const initEditor = (content) => {
       codeEditorRef.value.setValue(content);
-      codeEditorRef.value.setLanguage((mode.value === 'auto') ? fileName.value : ("kk." + mode.value));
+      codeEditorRef.value.setLanguage((mode.value === 'AUTO') ? fileName.value : ("kk." + mode.value));
     };
 
     // 缩进
@@ -340,8 +340,8 @@ export default {
       }
       openEncode.value = '';
       saveEncode.value = '';
-      encodeSet.value = ['UTF-8','GBK','ISO-8859-1','Windows-1252'];
-      mode.value = 'auto';
+      encodeSet.value = ['UTF-8', 'GBK', 'ISO-8859-1', 'WINDOWS-1252'];
+      mode.value = 'AUTO';
       // indent.value = 4;
       // fontSize.value = 14;
       percentage.value = 100;

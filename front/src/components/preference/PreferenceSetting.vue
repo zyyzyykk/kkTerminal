@@ -65,7 +65,7 @@
             <span class="a-link no-select" >{{ setInfo.cursorStyle }}<el-icon class="el-icon--right" ><arrow-down /></el-icon></span>
             <template #dropdown>
               <el-dropdown-menu>
-                <template v-for="(style,index) in cursorStyleList" :key="index" >
+                <template v-for="(style, index) in cursorStyleList" :key="index" >
                   <el-dropdown-item class="no-select" @click="setInfo.cursorStyle = style" >{{ style }}</el-dropdown-item>
                 </template>
               </el-dropdown-menu>
@@ -178,7 +178,7 @@ export default {
     // 字号列表
     const fontSizeList = [14, 16, 18, 20, 22];
     // 光标样式列表
-    const cursorStyleList = ['block', 'underline', 'bar'];
+    const cursorStyleList = ['Block', 'Underline', 'Bar'];
 
     // 设置信息
     const setInfo = ref({
